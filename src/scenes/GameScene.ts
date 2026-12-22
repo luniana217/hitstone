@@ -7,6 +7,7 @@ import AugmentPicker from '../ui/AugmentPicker';
 import AugmentPanel from '../ui/AugmentPanel';
 import { toCss } from '../ui/color';
 import AiPlayer, { AI_LEVELS, type AiLevelName } from '../ai/AiPlayer';
+import Rng from '../game/rng';
 import { network, type NetMsg } from '../net/Network';
 
 const BOARD_SIZE = 800;

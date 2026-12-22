@@ -1,5 +1,6 @@
 import type Stone from '../objects/Stone';
 import type { Team } from '../objects/Stone';
+import type Rng from '../game/rng';
 import { AUGMENT_FACTORIES } from './definitions';
 import type { Augment, AugmentContext, Shot, TurnResult } from './types';
 
@@ -9,10 +10,12 @@ const DEBUG_FORCE: string[] = [];
 
 export default class AugmentManager {
   private ctx: AugmentContext;
+  private rng: Rng;
   private owned: Record<Team, Augment[]> = { black: [], white: [] };
 
   constructor(ctx: AugmentContext, rng: Rng) {
     this.ctx = ctx;
+    this.rng = rng;
   }
 
   getOwned(team: Team): Augment[] {
@@ -29,7 +32,7 @@ export default class AugmentManager {
     const forced = pool.filter((a) => DEBUG_FORCE.includes(a.id));
     if (forced.length > 0) return forced.slice(0, count);
 
-    
+    return this.rng.shuffle(pool).slice(0, count);
   }
 
   acquire(team: Team, augment: Augment) {
