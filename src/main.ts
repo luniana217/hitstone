@@ -1,12 +1,17 @@
 import Phaser from 'phaser';
+import LobbyScene from './scenes/LobbyScene';
 import GameScene from './scenes/GameScene';
 
 new Phaser.Game({
   type: Phaser.AUTO,
   parent: 'app',
-  width: 1280, // 양옆에 팀 패널이 들어갈 자리
+  width: 1280, // 판(800) + 양옆 팀 패널
   height: 900,
   backgroundColor: '#2b2b2b',
+  scale: {
+    mode: Phaser.Scale.FIT, // 창 크기에 맞춰 비율 유지하며 축소/확대
+    autoCenter: Phaser.Scale.CENTER_BOTH,
+  },
   physics: {
     default: 'matter',
     matter: {
@@ -14,5 +19,5 @@ new Phaser.Game({
       debug: false,
     },
   },
-  scene: [GameScene],
+  scene: [LobbyScene, GameScene],
 });

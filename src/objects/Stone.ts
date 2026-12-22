@@ -11,6 +11,7 @@ export const opponentOf = (team: Team): Team => (team === 'black' ? 'white' : 'b
 export default class Stone extends Phaser.Physics.Matter.Image {
   readonly team: Team;
   isKing = false;
+    uid = -1; // 알 번호 (GameScene이 만들 때 부여)
 
   constructor(scene: Phaser.Scene, x: number, y: number, team: Team) {
     super(scene.matter.world, x, y, `stone-${team}`);

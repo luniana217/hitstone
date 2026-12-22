@@ -31,6 +31,8 @@ export interface AugmentContext {
    */
   pushAway(x: number, y: number, radius: number, force: number, team?: Team): void;
   spawnStone(team: Team, x: number, y: number): Stone;
+    /** 0 이상 1 미만의 난수. 온라인에서 두 화면이 같은 값을 보도록 Math.random 대신 사용 */
+  random(): number;
 }
 
 export interface Augment {

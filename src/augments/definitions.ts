@@ -46,7 +46,7 @@ export const AUGMENT_FACTORIES: Array<() => Augment> = [
       const candidates = ctx.stonesOf(team).filter((s) => !s.isKing && s.scaleX > 0.6);
       if (candidates.length === 0) return;
 
-      const parent = Phaser.Utils.Array.GetRandom(candidates);
+      const parent = candidates[Math.floor(ctx.random() * candidates.length)];
       const half = parent.scaleX * 0.5;
       const { x, y } = parent;
 
@@ -153,7 +153,7 @@ export const AUGMENT_FACTORIES: Array<() => Augment> = [
     color: 0x748ffc,
     description: '발사 속도가 1.6배가 되지만, 25% 확률로 절반이 됩니다.',
     onShot: (ctx, stone, shot) => {
-      const bad = Math.random() < 0.25;
+      const bad = ctx.random() < 0.25;
       shot.speed *= bad ? 0.5 : 1.6;
       ctx.popup(
         stone.x,

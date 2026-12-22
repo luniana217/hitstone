@@ -1,4 +1,3 @@
-import Phaser from 'phaser';
 import type Stone from '../objects/Stone';
 import type { Team } from '../objects/Stone';
 import { AUGMENT_FACTORIES } from './definitions';
@@ -12,7 +11,7 @@ export default class AugmentManager {
   private ctx: AugmentContext;
   private owned: Record<Team, Augment[]> = { black: [], white: [] };
 
-  constructor(ctx: AugmentContext) {
+  constructor(ctx: AugmentContext, rng: Rng) {
     this.ctx = ctx;
   }
 
@@ -20,7 +19,7 @@ export default class AugmentManager {
     return this.owned[team];
   }
 
-  // 아직 갖고 있지 않은 증강 중에서 무작위로 count개 제안
+  // 아직 갖고 있지 않은 증강 중에서 무작위로 count개 제안 (시드 난수라 두 화면이 같은 결과)
   offer(team: Team, count = 3): Augment[] {
     const ownedIds = new Set(this.owned[team].map((a) => a.id));
     const pool = AUGMENT_FACTORIES.map((make) => make()).filter(
@@ -30,7 +29,7 @@ export default class AugmentManager {
     const forced = pool.filter((a) => DEBUG_FORCE.includes(a.id));
     if (forced.length > 0) return forced.slice(0, count);
 
-    return Phaser.Utils.Array.Shuffle(pool).slice(0, count);
+    
   }
 
   acquire(team: Team, augment: Augment) {
